@@ -1,0 +1,220 @@
+﻿<Window x:Class="PZ5.Windows.RegisterWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Регистрация"
+        Width="400"
+        SizeToContent="Height"
+        MinHeight="520"
+        WindowStartupLocation="CenterScreen"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        MouseDown="Window_MouseDown">
+
+    <Window.Effect>
+        <DropShadowEffect BlurRadius="30" 
+                          ShadowDepth="0" 
+                          Color="#000000" 
+                          Opacity="0.2"/>
+    </Window.Effect>
+
+    <!-- ===== ОСНОВНОЙ КОНТЕНТ ===== -->
+    <Grid>
+        <!-- ЗАДНИЙ ФОН -->
+        <Border Background="#0F172A"
+                CornerRadius="20"/>
+
+        <!-- КАРТОЧКА -->
+        <Border Background="#1E293B"
+                CornerRadius="16"
+                BorderBrush="#334155"
+                BorderThickness="1"
+                Margin="30"
+                Effect="{x:Null}">
+
+            <Grid Margin="30">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- КРЕСТИК ЗАКРЫТИЯ -->
+                <Border Grid.Row="0"
+                        Width="30"
+                        Height="30"
+                        HorizontalAlignment="Right"
+                        Background="Transparent"
+                        CornerRadius="15"
+                        Cursor="Hand"
+                        Margin="0,0,0,20">
+                    <Button Content="✕"
+                            Background="Transparent"
+                            Foreground="#94A3B8"
+                            FontSize="14"
+                            FontWeight="Bold"
+                            BorderBrush="Transparent"
+                            Cursor="Hand"
+                            Click="Close_Click">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <ContentPresenter HorizontalAlignment="Center"
+                                                              VerticalAlignment="Center"/>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Foreground" Value="#E2E8F0"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                </Border>
+
+                <!-- ЗАГОЛОВОК -->
+                <StackPanel Grid.Row="1"
+                            HorizontalAlignment="Center"
+                            Margin="0,0,0,25">
+                    <Border Width="60"
+                            Height="60"
+                            Background="#10B981"
+                            CornerRadius="12"
+                            Margin="0,0,0,15">
+                        <TextBlock Text="📝"
+                                   FontSize="24"
+                                   Foreground="White"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                    </Border>
+
+                    <TextBlock Text="Создание аккаунта"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               Foreground="#E2E8F0"/>
+
+                    <TextBlock Text="Заполните данные для регистрации"
+                               FontSize="14"
+                               Foreground="#94A3B8"
+                               HorizontalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- ПОЛЕ ЛОГИНА -->
+                <StackPanel Grid.Row="2"
+                            Margin="0,0,0,15">
+                    <TextBlock Text="Логин"
+                               FontSize="13"
+                               FontWeight="SemiBold"
+                               Foreground="#94A3B8"
+                               Margin="0,0,0,5"/>
+
+                    <Border Background="#0F172A"
+                            CornerRadius="10"
+                            BorderBrush="#334155"
+                            BorderThickness="1"
+                            Height="45">
+                        <TextBox x:Name="LoginTextBox"
+                                 Background="Transparent"
+                                 BorderThickness="0"
+                                 Foreground="#E2E8F0"
+                                 FontSize="14"
+                                 Padding="12,0"
+                                 VerticalContentAlignment="Center"
+                                 CaretBrush="#6366F1"/>
+                    </Border>
+                </StackPanel>
+
+                <!-- ПОЛЕ EMAIL -->
+                <StackPanel Grid.Row="3"
+                            Margin="0,0,0,15">
+                    <TextBlock Text="Email"
+                               FontSize="13"
+                               FontWeight="SemiBold"
+                               Foreground="#94A3B8"
+                               Margin="0,0,0,5"/>
+
+                    <Border Background="#0F172A"
+                            CornerRadius="10"
+                            BorderBrush="#334155"
+                            BorderThickness="1"
+                            Height="45">
+                        <TextBox x:Name="EmailTextBox"
+                                 Background="Transparent"
+                                 BorderThickness="0"
+                                 Foreground="#E2E8F0"
+                                 FontSize="14"
+                                 Padding="12,0"
+                                 VerticalContentAlignment="Center"
+                                 CaretBrush="#6366F1"/>
+                    </Border>
+                </StackPanel>
+
+                <!-- ПОЛЕ ПАРОЛЯ -->
+                <StackPanel Grid.Row="4"
+                            Margin="0,0,0,25">
+                    <TextBlock Text="Пароль"
+                               FontSize="13"
+                               FontWeight="SemiBold"
+                               Foreground="#94A3B8"
+                               Margin="0,0,0,5"/>
+
+                    <Border Background="#0F172A"
+                            CornerRadius="10"
+                            BorderBrush="#334155"
+                            BorderThickness="1"
+                            Height="45">
+                        <PasswordBox x:Name="PasswordBox"
+                                     Background="Transparent"
+                                     BorderThickness="0"
+                                     FontSize="14"
+                                     Padding="12,0"
+                                     VerticalContentAlignment="Center"
+                                     PasswordChar="•">
+                            <PasswordBox.Foreground>
+                                <SolidColorBrush Color="#E2E8F0"/>
+                            </PasswordBox.Foreground>
+                        </PasswordBox>
+                    </Border>
+                </StackPanel>
+
+                <!-- КНОПКА РЕГИСТРАЦИИ -->
+                <Border Grid.Row="5"
+                        Height="50"
+                        CornerRadius="10"
+                        Background="#10B981"
+                        Cursor="Hand">
+                    <Button Content="Зарегистрироваться"
+                            Background="Transparent"
+                            Foreground="White"
+                            FontSize="15"
+                            FontWeight="SemiBold"
+                            BorderBrush="Transparent"
+                            Cursor="Hand"
+                            Click="Register_Click">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <ContentPresenter HorizontalAlignment="Center"
+                                                              VerticalAlignment="Center"/>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                </Border>
+
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

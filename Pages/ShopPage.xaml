@@ -1,0 +1,268 @@
+﻿<Page x:Class="PZ5.Pages.ShopPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d"
+      Background="Transparent"
+      Title="Магазин">
+
+    <Page.Resources>
+        <!-- Стиль для карточек товаров -->
+        <Style x:Key="ProductCardStyle" TargetType="Border">
+            <Setter Property="Width" Value="240"/>
+            <Setter Property="Height" Value="320"/>
+            <Setter Property="Margin" Value="15"/>
+            <Setter Property="Background" Value="#1E293B"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="BorderBrush" Value="#334155"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <!-- Стиль для кнопок -->
+        <Style x:Key="RoundButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="40"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="#6366F1"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="20">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#8B5CF6"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#4F46E5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Простой стиль для кнопки "Добавить в корзину" -->
+        <Style x:Key="AddButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="#6366F1"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#8B5CF6"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#4F46E5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Page.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <!-- Панель фильтров -->
+        <Border Grid.Row="0"
+                Background="#1E293B"
+                CornerRadius="12"
+                Padding="20"
+                Margin="0,0,0,20">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Левая группа: фильтр по категории -->
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Категория:"
+                               FontWeight="SemiBold"
+                               FontSize="14"
+                               Foreground="#E2E8F0"
+                               VerticalAlignment="Center"
+                               Margin="0,0,10,0"/>
+
+                    <!-- Простой ComboBox без сложных стилей -->
+                    <ComboBox x:Name="CategoryComboBox"
+                              Width="160"
+                              Height="40"
+                              Margin="10,0"
+                              Background="#334155"
+                              Foreground="#E2E8F0"
+                              BorderBrush="#475569"
+                              BorderThickness="1"
+                              SelectionChanged="CategoryComboBox_SelectionChanged">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding}" 
+                                           Foreground="#E2E8F0"
+                                           Padding="5"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </StackPanel>
+
+                <!-- Правая группа: сортировка -->
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center">
+                    <TextBlock Text="Сортировка:"
+                               FontWeight="SemiBold"
+                               FontSize="14"
+                               Foreground="#E2E8F0"
+                               VerticalAlignment="Center"
+                               Margin="30,0,10,0"/>
+
+                    <!-- Простой ComboBox как у вас было -->
+                    <ComboBox x:Name="SortComboBox"
+                              Width="160"
+                              Height="40"
+                              Margin="10,0"
+                              Background="#334155"
+                              Foreground="#E2E8F0"
+                              BorderBrush="#475569"
+                              BorderThickness="1"
+                              SelectionChanged="SortComboBox_SelectionChanged">
+                        <ComboBox.ItemContainerStyle>
+                            <Style TargetType="ComboBoxItem">
+                                <Setter Property="Foreground" Value="#E2E8F0"/>
+                                <Setter Property="Background" Value="#334155"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ComboBoxItem">
+                                            <Border x:Name="border"
+                                                    Background="{TemplateBinding Background}"
+                                                    Padding="5">
+                                                <ContentPresenter/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="border" Property="Background" Value="#475569"/>
+                                                </Trigger>
+                                                <Trigger Property="IsSelected" Value="True">
+                                                    <Setter TargetName="border" Property="Background" Value="#6366F1"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ComboBox.ItemContainerStyle>
+                        <ComboBoxItem Content="По названию"/>
+                        <ComboBoxItem Content="По цете"/>
+                    </ComboBox>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Список товаров -->
+        <ScrollViewer Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+            <ItemsControl x:Name="ProductsItemsControl">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel HorizontalAlignment="Center"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource ProductCardStyle}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="150"/>
+                                    <RowDefinition/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Изображение товара -->
+                                <Border Grid.Row="0"
+                                        Background="#0F172A"
+                                        CornerRadius="12,12,0,0"
+                                        Padding="10">
+                                    <Image Source="{Binding ImgPath}"
+                                           Stretch="Uniform"
+                                           VerticalAlignment="Center"
+                                           HorizontalAlignment="Center"
+                                           MaxHeight="130"/>
+                                </Border>
+
+                                <!-- Информация о товаре -->
+                                <StackPanel Grid.Row="1"
+                                            Margin="15,10">
+                                    <TextBlock Text="{Binding Name}"
+                                               FontWeight="SemiBold"
+                                               FontSize="16"
+                                               Foreground="#E2E8F0"
+                                               TextWrapping="Wrap"
+                                               MaxHeight="45"
+                                               Margin="0,0,0,5"/>
+
+                                    <TextBlock Text="{Binding Description}"
+                                               FontSize="12"
+                                               Foreground="#94A3B8"
+                                               TextWrapping="Wrap"
+                                               MaxHeight="35"/>
+                                </StackPanel>
+
+                                <!-- Цена и кнопка -->
+                                <Border Grid.Row="2"
+                                        Background="#0F172A"
+                                        CornerRadius="0,0,12,12"
+                                        Padding="15,10">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Price, StringFormat='{}{0} ₽'}"
+                                                       FontSize="20"
+                                                       FontWeight="Bold"
+                                                       Foreground="#6366F1"/>
+                                        </StackPanel>
+
+                                        <!-- Или используем кнопку с текстом вместо круглой -->
+                                        <Button Grid.Column="1"
+                                                Content="В корзину"
+                                                Style="{StaticResource AddButtonStyle}"
+                                                Click="AddToCart_Click"
+                                                VerticalAlignment="Center"
+                                                Padding="15,8"/>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+    </Grid>
+</Page>
